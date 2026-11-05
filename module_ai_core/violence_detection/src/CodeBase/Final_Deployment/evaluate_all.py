@@ -4,70 +4,98 @@ import sys
 import time
 import json
 import argparse
+import subprocess
 import numpy as np
 import cv2
 import torch
-from torchvision import transforms
 from torch.utils.data import Dataset, DataLoader
-from model_utils import custome_X3D, load_model
+
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+
+from model_utils import load_movinet_classifier, MoViNetViolenceModel
 
 class FastVideoDataset(Dataset):
-    def __init__(self, video_items, num_frames=16, spatial_size=224):
+    def __init__(self, video_items, num_frames=8, spatial_size=172):
         """
         video_items: list of (video_path, label, class_name)
         label: 0 for NonViolence, 1 for Violence
         """
         self.video_items = video_items
         self.num_frames = num_frames
-        self.transform = transforms.Compose([
-            transforms.ToTensor(),
-            transforms.Resize((spatial_size, spatial_size)),
-            transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
-        ])
+        self.spatial_size = spatial_size
 
     def __len__(self):
         return len(self.video_items)
 
     def _extract_frames(self, video_path):
-        cap = cv2.VideoCapture(video_path)
-        if not cap.isOpened():
-            return None
-        
-        total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
-        if total_frames <= 0:
-            cap.release()
-            return None
-
-        if total_frames <= self.num_frames:
-            target_indices = set(range(total_frames))
-        else:
-            target_indices = set(np.linspace(0, total_frames - 1, self.num_frames, dtype=int))
-
         frames = []
-        frame_idx = 0
-        while cap.isOpened() and len(frames) < self.num_frames:
-            ret, frame = cap.read()
-            if not ret:
-                break
-            if frame_idx in target_indices:
-                frame_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-                frames.append(self.transform(frame_rgb))
-            frame_idx += 1
-        cap.release()
+        cap = cv2.VideoCapture(video_path)
+        if cap.isOpened():
+            total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
+            if total_frames > 0:
+                if total_frames <= self.num_frames:
+                    target_indices = set(range(total_frames))
+                else:
+                    target_indices = set(np.linspace(0, total_frames - 1, self.num_frames, dtype=int))
 
-        if len(frames) == 0:
-            return None
+                frame_idx = 0
+                while cap.isOpened() and len(frames) < self.num_frames:
+                    ret, frame = cap.read()
+                    if not ret:
+                        break
+                    if frame_idx in target_indices:
+                        resized = cv2.resize(frame, (self.spatial_size, self.spatial_size), interpolation=cv2.INTER_LINEAR)
+                        frame_rgb = cv2.cvtColor(resized, cv2.COLOR_BGR2RGB).astype(np.float32) / 255.0
+                        tensor_frame = torch.from_numpy(frame_rgb).permute(2, 0, 1) # (3, H, W)
+                        frames.append(tensor_frame)
+                    frame_idx += 1
+            cap.release()
 
-        while len(frames) < self.num_frames:
-            frames.append(frames[-1])
-        frames = frames[:self.num_frames]
-        return torch.stack(frames).permute(1, 0, 2, 3).float() # (C, T, H, W)
+        if len(frames) == self.num_frames:
+            tensor = torch.stack(frames).permute(1, 0, 2, 3).float()
+            if tensor.mean() > 1e-4:
+                return tensor
+
+        # Fallback to direct ffmpeg decoding (handles interlaced dvvideo, mpg, exotic formats)
+        try:
+            cmd = [
+                'ffmpeg', '-loglevel', 'error', '-i', video_path,
+                '-vf', f'scale={self.spatial_size}:{self.spatial_size}',
+                '-f', 'image2pipe', '-pix_fmt', 'rgb24', '-vcodec', 'rawvideo', '-'
+            ]
+            proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+            raw_data, _ = proc.communicate()
+            frame_size = self.spatial_size * self.spatial_size * 3
+            total_extracted = len(raw_data) // frame_size
+            if total_extracted > 0:
+                all_frames = []
+                for i in range(total_extracted):
+                    raw_frame = raw_data[i*frame_size:(i+1)*frame_size]
+                    arr = np.frombuffer(raw_frame, dtype=np.uint8).reshape((self.spatial_size, self.spatial_size, 3))
+                    all_frames.append(arr)
+
+                if total_extracted <= self.num_frames:
+                    indices = list(range(total_extracted))
+                else:
+                    indices = np.linspace(0, total_extracted - 1, self.num_frames, dtype=int)
+
+                selected = [all_frames[idx] for idx in indices]
+                while len(selected) < self.num_frames:
+                    selected.append(selected[-1])
+                tensors = [torch.from_numpy(f.astype(np.float32) / 255.0).permute(2, 0, 1) for f in selected[:self.num_frames]]
+                return torch.stack(tensors).permute(1, 0, 2, 3).float()
+        except Exception:
+            pass
+
+        return None
 
     def __getitem__(self, idx):
         path, label, cname = self.video_items[idx]
         clip_tensor = self._extract_frames(path)
         if clip_tensor is None:
-            clip_tensor = torch.zeros(3, self.num_frames, 224, 224)
+            clip_tensor = torch.zeros(3, self.num_frames, self.spatial_size, self.spatial_size)
             valid = False
         else:
             valid = True
@@ -77,22 +105,44 @@ def scan_dataset(archive_dir):
     """
     Scans the archive folder, identifies unique videos, and categorizes them into Violence and NonViolence.
     """
+    if not os.path.exists(archive_dir):
+        candidates = [
+            os.path.join(SCRIPT_DIR, "..", "..", "..", "archive", "SCVD", "SCVD_converted", "Test"),
+            os.path.join(SCRIPT_DIR, "..", "..", "..", "archive", "SCVD"),
+            os.path.join(SCRIPT_DIR, "..", "..", "..", "archive", "Real Life Violence Dataset"),
+            os.path.join(SCRIPT_DIR, "..", "..", "..", "archive"),
+        ]
+        for c in candidates:
+            if os.path.exists(c):
+                archive_dir = c
+                break
+
     v_dict = {}
     nv_dict = {}
 
+    valid_exts = ('.mp4', '.avi', '.mkv', '.mpg', '.mpeg', '.mov', '.webm', '.flv')
     for root, _, files in os.walk(archive_dir):
         for f in files:
-            if f.lower().endswith(('.mp4', '.avi', '.mkv')):
+            if f.lower().endswith(valid_exts):
                 full_path = os.path.join(root, f)
                 lower_p = full_path.lower()
                 basename = f.lower()
 
-                if '\\violence\\' in lower_p or '/violence/' in lower_p:
-                    if basename not in v_dict:
-                        v_dict[basename] = full_path
-                elif '\\nonviolence\\' in lower_p or '/nonviolence/' in lower_p:
+                if any(x in lower_p for x in [
+                    '/nonviolence/', '\\nonviolence\\', '/normal/', '\\normal\\',
+                    '/non_violence/', '\\non_violence\\', '/nofights/', '\\nofights\\',
+                    '/nofight/', '\\nofight\\', '/nonfights/', '\\nonfights\\',
+                    '/nonfight/', '\\nonfight\\', '/non_fight/', '\\non_fight\\',
+                    '/nonfighting/', '\\nonfighting\\', '/non_fighting/', '\\non_fighting\\'
+                ]):
                     if basename not in nv_dict:
                         nv_dict[basename] = full_path
+                elif any(x in lower_p for x in [
+                    '/violence/', '\\violence\\', '/fight/', '\\fight\\',
+                    '/fights/', '\\fights\\', '/fighting/', '\\fighting\\'
+                ]):
+                    if basename not in v_dict:
+                        v_dict[basename] = full_path
 
     video_items = []
     # 0 = NonViolence, 1 = Violence
@@ -128,13 +178,17 @@ def evaluate(archive_dir, model_path, output_json="full_evaluation_results.json"
     # Load Model
     print(f"\n[Model Loading]")
     t_start_load = time.time()
-    model = custome_X3D(num_classes=2)
-    model = load_model(model, model_path, device)
+    backbone_dir = os.path.join(SCRIPT_DIR, "movinet_weights")
+    model = load_movinet_classifier(
+        movinet_weights_dir=backbone_dir,
+        classifier_path=model_path,
+        device=str(device)
+    )
     model.eval()
-    print(f"  • PyTorch X3D-M loaded in {time.time() - t_start_load:.2f}s")
+    print(f"  • PyTorch MoViNet-A0 loaded in {time.time() - t_start_load:.2f}s")
 
     # DataLoader
-    dataset = FastVideoDataset(video_items, num_frames=16, spatial_size=224)
+    dataset = FastVideoDataset(video_items, num_frames=8, spatial_size=172)
     loader = DataLoader(
         dataset,
         batch_size=batch_size,
@@ -157,6 +211,7 @@ def evaluate(archive_dir, model_path, output_json="full_evaluation_results.json"
         for b_idx, (clips, labels, paths, cnames, valids) in enumerate(loader):
             t_b0 = time.time()
             clips = clips.to(device)
+            model.clean_activation_buffers()
             outputs = model(clips)
             t_b1 = time.time()
 
@@ -171,8 +226,9 @@ def evaluate(archive_dir, model_path, output_json="full_evaluation_results.json"
                 target_name = cnames[i]
                 valid = valids[i].item()
 
-                p_nv = float(probs[i][0])
-                p_v = float(probs[i][1])
+                p_v = float(probs[i][0])
+                p_v = max(0.0, min(1.0, p_v))
+                p_nv = 1.0 - p_v
 
                 results.append({
                     "video_path": p,
@@ -307,9 +363,9 @@ def evaluate(archive_dir, model_path, output_json="full_evaluation_results.json"
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--archive", type=str, default=r"C:\Users\DamPhuQuy\Develop\children-observer\module_ai_core\violence_detection\archive")
-    parser.add_argument("--model", type=str, default=r"C:\Users\DamPhuQuy\Develop\children-observer\module_ai_core\violence_detection\src\CodeBase\Final_Deployment\model.pth")
-    parser.add_argument("--output", type=str, default=r"C:\Users\DamPhuQuy\Develop\children-observer\module_ai_core\violence_detection\src\CodeBase\Final_Deployment\full_evaluation_results.json")
+    parser.add_argument("--archive", type=str, default=os.path.join(SCRIPT_DIR, "..", "..", "..", "archive"))
+    parser.add_argument("--model", type=str, default=os.path.join(SCRIPT_DIR, "model_20.pt"))
+    parser.add_argument("--output", type=str, default=os.path.join(SCRIPT_DIR, "full_evaluation_results.json"))
     parser.add_argument("--batch_size", type=int, default=16)
     parser.add_argument("--num_workers", type=int, default=0)
     args = parser.parse_args()

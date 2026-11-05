@@ -1,0 +1,721 @@
+{
+  "metadata": {
+    "archive_dir": "violence_detection/archive/SCVD/SCVD_converted/Test",
+    "model_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/src/CodeBase/Final_Deployment/model_20.pt",
+    "total_unique_videos": 58,
+    "num_violence": 12,
+    "num_non_violence": 46,
+    "total_inference_time_seconds": 6.98,
+    "avg_latency_ms_per_video": 51.8,
+    "device": "cpu"
+  },
+  "threshold_evaluations": {
+    "0.3": {
+      "threshold": 0.3,
+      "accuracy": 0.931,
+      "macro_f1": 0.8878,
+      "violence": {
+        "precision": 0.9,
+        "recall": 0.75,
+        "f1_score": 0.8182,
+        "true_positives": 9,
+        "false_negatives": 3
+      },
+      "non_violence": {
+        "precision": 0.9375,
+        "recall": 0.9783,
+        "f1_score": 0.9574,
+        "true_negatives": 45,
+        "false_positives": 1
+      },
+      "confusion_matrix": {
+        "TP_Violence": 9,
+        "FN_Violence_as_NV": 3,
+        "TN_NonViolence": 45,
+        "FP_NV_as_Violence": 1
+      }
+    },
+    "0.4": {
+      "threshold": 0.4,
+      "accuracy": 0.931,
+      "macro_f1": 0.8878,
+      "violence": {
+        "precision": 0.9,
+        "recall": 0.75,
+        "f1_score": 0.8182,
+        "true_positives": 9,
+        "false_negatives": 3
+      },
+      "non_violence": {
+        "precision": 0.9375,
+        "recall": 0.9783,
+        "f1_score": 0.9574,
+        "true_negatives": 45,
+        "false_positives": 1
+      },
+      "confusion_matrix": {
+        "TP_Violence": 9,
+        "FN_Violence_as_NV": 3,
+        "TN_NonViolence": 45,
+        "FP_NV_as_Violence": 1
+      }
+    },
+    "0.5": {
+      "threshold": 0.5,
+      "accuracy": 0.931,
+      "macro_f1": 0.8878,
+      "violence": {
+        "precision": 0.9,
+        "recall": 0.75,
+        "f1_score": 0.8182,
+        "true_positives": 9,
+        "false_negatives": 3
+      },
+      "non_violence": {
+        "precision": 0.9375,
+        "recall": 0.9783,
+        "f1_score": 0.9574,
+        "true_negatives": 45,
+        "false_positives": 1
+      },
+      "confusion_matrix": {
+        "TP_Violence": 9,
+        "FN_Violence_as_NV": 3,
+        "TN_NonViolence": 45,
+        "FP_NV_as_Violence": 1
+      }
+    },
+    "0.6": {
+      "threshold": 0.6,
+      "accuracy": 0.931,
+      "macro_f1": 0.8878,
+      "violence": {
+        "precision": 0.9,
+        "recall": 0.75,
+        "f1_score": 0.8182,
+        "true_positives": 9,
+        "false_negatives": 3
+      },
+      "non_violence": {
+        "precision": 0.9375,
+        "recall": 0.9783,
+        "f1_score": 0.9574,
+        "true_negatives": 45,
+        "false_positives": 1
+      },
+      "confusion_matrix": {
+        "TP_Violence": 9,
+        "FN_Violence_as_NV": 3,
+        "TN_NonViolence": 45,
+        "FP_NV_as_Violence": 1
+      }
+    },
+    "0.7": {
+      "threshold": 0.7,
+      "accuracy": 0.931,
+      "macro_f1": 0.8878,
+      "violence": {
+        "precision": 0.9,
+        "recall": 0.75,
+        "f1_score": 0.8182,
+        "true_positives": 9,
+        "false_negatives": 3
+      },
+      "non_violence": {
+        "precision": 0.9375,
+        "recall": 0.9783,
+        "f1_score": 0.9574,
+        "true_negatives": 45,
+        "false_positives": 1
+      },
+      "confusion_matrix": {
+        "TP_Violence": 9,
+        "FN_Violence_as_NV": 3,
+        "TN_NonViolence": 45,
+        "FP_NV_as_Violence": 1
+      }
+    }
+  },
+  "results": [
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n001_converted.avi",
+      "filename": "t_n001_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 1.0,
+      "prob_violence": 0.0,
+      "valid_video": true,
+      "latency_ms": 58.91
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n002_converted.avi",
+      "filename": "t_n002_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 1.0,
+      "prob_violence": 0.0,
+      "valid_video": true,
+      "latency_ms": 58.91
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n003_converted.avi",
+      "filename": "t_n003_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999998,
+      "prob_violence": 2e-06,
+      "valid_video": true,
+      "latency_ms": 58.91
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n004_converted.avi",
+      "filename": "t_n004_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.998784,
+      "prob_violence": 0.001216,
+      "valid_video": true,
+      "latency_ms": 58.91
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n005_converted.avi",
+      "filename": "t_n005_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999611,
+      "prob_violence": 0.000389,
+      "valid_video": true,
+      "latency_ms": 58.91
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n006_converted.avi",
+      "filename": "t_n006_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 58.91
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n007_converted.avi",
+      "filename": "t_n007_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999558,
+      "prob_violence": 0.000442,
+      "valid_video": true,
+      "latency_ms": 58.91
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n008_converted.avi",
+      "filename": "t_n008_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999984,
+      "prob_violence": 1.6e-05,
+      "valid_video": true,
+      "latency_ms": 58.91
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n009_converted.avi",
+      "filename": "t_n009_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999991,
+      "prob_violence": 9e-06,
+      "valid_video": true,
+      "latency_ms": 58.91
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n010_converted.avi",
+      "filename": "t_n010_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999966,
+      "prob_violence": 3.4e-05,
+      "valid_video": true,
+      "latency_ms": 58.91
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n011_converted.avi",
+      "filename": "t_n011_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 1.0,
+      "prob_violence": 0.0,
+      "valid_video": true,
+      "latency_ms": 58.91
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n012_converted.avi",
+      "filename": "t_n012_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 1.0,
+      "prob_violence": 0.0,
+      "valid_video": true,
+      "latency_ms": 58.91
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n013_converted.avi",
+      "filename": "t_n013_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999999,
+      "prob_violence": 1e-06,
+      "valid_video": true,
+      "latency_ms": 58.91
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n014_converted.avi",
+      "filename": "t_n014_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 1.0,
+      "prob_violence": 0.0,
+      "valid_video": true,
+      "latency_ms": 58.91
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n015_converted.avi",
+      "filename": "t_n015_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999994,
+      "prob_violence": 6e-06,
+      "valid_video": true,
+      "latency_ms": 58.91
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n016_converted.avi",
+      "filename": "t_n016_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.99907,
+      "prob_violence": 0.00093,
+      "valid_video": true,
+      "latency_ms": 58.91
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n017_converted.avi",
+      "filename": "t_n017_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999962,
+      "prob_violence": 3.8e-05,
+      "valid_video": true,
+      "latency_ms": 55.52
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n018_converted.avi",
+      "filename": "t_n018_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.99958,
+      "prob_violence": 0.00042,
+      "valid_video": true,
+      "latency_ms": 55.52
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n019_converted.avi",
+      "filename": "t_n019_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.99967,
+      "prob_violence": 0.00033,
+      "valid_video": true,
+      "latency_ms": 55.52
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n020_converted.avi",
+      "filename": "t_n020_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999969,
+      "prob_violence": 3.1e-05,
+      "valid_video": true,
+      "latency_ms": 55.52
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n021_converted.avi",
+      "filename": "t_n021_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999904,
+      "prob_violence": 9.6e-05,
+      "valid_video": true,
+      "latency_ms": 55.52
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n022_converted.avi",
+      "filename": "t_n022_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999986,
+      "prob_violence": 1.4e-05,
+      "valid_video": true,
+      "latency_ms": 55.52
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n023_converted.avi",
+      "filename": "t_n023_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999819,
+      "prob_violence": 0.000181,
+      "valid_video": true,
+      "latency_ms": 55.52
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n024_converted.avi",
+      "filename": "t_n024_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999995,
+      "prob_violence": 5e-06,
+      "valid_video": true,
+      "latency_ms": 55.52
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n025_converted.avi",
+      "filename": "t_n025_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999991,
+      "prob_violence": 9e-06,
+      "valid_video": true,
+      "latency_ms": 55.52
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n026_converted.avi",
+      "filename": "t_n026_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999989,
+      "prob_violence": 1.1e-05,
+      "valid_video": true,
+      "latency_ms": 55.52
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n027_converted.avi",
+      "filename": "t_n027_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999594,
+      "prob_violence": 0.000406,
+      "valid_video": true,
+      "latency_ms": 55.52
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n028_converted.avi",
+      "filename": "t_n028_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999979,
+      "prob_violence": 2.1e-05,
+      "valid_video": true,
+      "latency_ms": 55.52
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n029_converted.avi",
+      "filename": "t_n029_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.998983,
+      "prob_violence": 0.001017,
+      "valid_video": true,
+      "latency_ms": 55.52
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n030_converted.avi",
+      "filename": "t_n030_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999918,
+      "prob_violence": 8.2e-05,
+      "valid_video": true,
+      "latency_ms": 55.52
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n031_converted.avi",
+      "filename": "t_n031_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999981,
+      "prob_violence": 1.9e-05,
+      "valid_video": true,
+      "latency_ms": 55.52
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n032_converted.avi",
+      "filename": "t_n032_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999854,
+      "prob_violence": 0.000146,
+      "valid_video": true,
+      "latency_ms": 55.52
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n033_converted.avi",
+      "filename": "t_n033_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999995,
+      "prob_violence": 5e-06,
+      "valid_video": true,
+      "latency_ms": 48.17
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n034_converted.avi",
+      "filename": "t_n034_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999921,
+      "prob_violence": 7.9e-05,
+      "valid_video": true,
+      "latency_ms": 48.17
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n035_converted.avi",
+      "filename": "t_n035_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.99999,
+      "prob_violence": 1e-05,
+      "valid_video": true,
+      "latency_ms": 48.17
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n036_converted.avi",
+      "filename": "t_n036_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.709004,
+      "prob_violence": 0.290996,
+      "valid_video": true,
+      "latency_ms": 48.17
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n037_converted.avi",
+      "filename": "t_n037_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999944,
+      "prob_violence": 5.6e-05,
+      "valid_video": true,
+      "latency_ms": 48.17
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n038_converted.avi",
+      "filename": "t_n038_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999991,
+      "prob_violence": 9e-06,
+      "valid_video": true,
+      "latency_ms": 48.17
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n039_converted.avi",
+      "filename": "t_n039_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999333,
+      "prob_violence": 0.000667,
+      "valid_video": true,
+      "latency_ms": 48.17
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n040_converted.avi",
+      "filename": "t_n040_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 1.0,
+      "prob_violence": 0.0,
+      "valid_video": true,
+      "latency_ms": 48.17
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n041_converted.avi",
+      "filename": "t_n041_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.960206,
+      "prob_violence": 0.039794,
+      "valid_video": true,
+      "latency_ms": 48.17
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n042_converted.avi",
+      "filename": "t_n042_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.284367,
+      "prob_violence": 0.715633,
+      "valid_video": true,
+      "latency_ms": 48.17
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n043_converted.avi",
+      "filename": "t_n043_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.997407,
+      "prob_violence": 0.002593,
+      "valid_video": true,
+      "latency_ms": 48.17
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n044_converted.avi",
+      "filename": "t_n044_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999868,
+      "prob_violence": 0.000132,
+      "valid_video": true,
+      "latency_ms": 48.17
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n045_converted.avi",
+      "filename": "t_n045_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999586,
+      "prob_violence": 0.000414,
+      "valid_video": true,
+      "latency_ms": 48.17
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Normal/t_n046_converted.avi",
+      "filename": "t_n046_converted.avi",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.998166,
+      "prob_violence": 0.001834,
+      "valid_video": true,
+      "latency_ms": 48.17
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Violence/t_v001_converted.avi",
+      "filename": "t_v001_converted.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.866429,
+      "prob_violence": 0.133571,
+      "valid_video": true,
+      "latency_ms": 48.17
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Violence/t_v002_converted.avi",
+      "filename": "t_v002_converted.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.0,
+      "prob_violence": 1.0,
+      "valid_video": true,
+      "latency_ms": 48.17
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Violence/t_v003_converted.avi",
+      "filename": "t_v003_converted.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 8e-05,
+      "prob_violence": 0.99992,
+      "valid_video": true,
+      "latency_ms": 40.3
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Violence/t_v004_converted.avi",
+      "filename": "t_v004_converted.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.0,
+      "prob_violence": 1.0,
+      "valid_video": true,
+      "latency_ms": 40.3
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Violence/t_v005_converted.avi",
+      "filename": "t_v005_converted.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 1.1e-05,
+      "prob_violence": 0.999989,
+      "valid_video": true,
+      "latency_ms": 40.3
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Violence/t_v006_converted.avi",
+      "filename": "t_v006_converted.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.065669,
+      "prob_violence": 0.934331,
+      "valid_video": true,
+      "latency_ms": 40.3
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Violence/t_v007_converted.avi",
+      "filename": "t_v007_converted.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 1e-06,
+      "prob_violence": 0.999999,
+      "valid_video": true,
+      "latency_ms": 40.3
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Violence/t_v008_converted.avi",
+      "filename": "t_v008_converted.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 8e-06,
+      "prob_violence": 0.999992,
+      "valid_video": true,
+      "latency_ms": 40.3
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Violence/t_v009_converted.avi",
+      "filename": "t_v009_converted.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.0,
+      "prob_violence": 1.0,
+      "valid_video": true,
+      "latency_ms": 40.3
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Violence/t_v010_converted.avi",
+      "filename": "t_v010_converted.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.930575,
+      "prob_violence": 0.069425,
+      "valid_video": true,
+      "latency_ms": 40.3
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Violence/t_v011_converted.avi",
+      "filename": "t_v011_converted.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 40.3
+    },
+    {
+      "video_path": "violence_detection/archive/SCVD/SCVD_converted/Test/Violence/t_v012_converted.avi",
+      "filename": "t_v012_converted.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.13505,
+      "prob_violence": 0.86495,
+      "valid_video": true,
+      "latency_ms": 40.3
+    }
+  ]
+}

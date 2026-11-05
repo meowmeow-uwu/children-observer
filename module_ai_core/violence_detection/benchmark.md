@@ -1,73 +1,105 @@
-### Báo Cáo Kết Quả Inference & Đánh Giá Toàn Bộ Dataset Phát Hiện Bạo Lực
+# Báo Cáo Kết Quả Đánh Giá & Benchmark Mô Hình Phát Hiện Bạo Lực (VD-MIL MoViNet-A0)
 
-Quá trình inference toàn diện trên toàn bộ dataset video bằng mô hình model.pth đã hoàn tất thành công 100% (2,000/2,000 video).
-──────
+Sau khi **loại bỏ hoàn toàn các video nhiễu thuộc nhóm Weaponized** (vũ khí/súng/dao gây nhiễu cho môi trường giám sát trẻ em), hệ thống nhận diện bạo lực sử dụng kiến trúc **VD-MIL (MoViNet-A0 Backbone + Multiple Instance Learning Classifier)** đã được đánh giá lại toàn diện trên tập dữ liệu SCVD.
 
-### 1. Phân Tích Cấu Trúc Dataset
+---
 
-Thư mục archive chứa tập dữ liệu thực tế Real Life Violence Situations Dataset với định dạng video .mp4:
+## 1. Cấu Trúc Dataset Sau Khi Làm Sạch
 
-• Tổng số video: 2,000 video phân bố cân bằng (50/50):
-• NonViolence (Phi bạo lực): 1,000 video (NV_1.mp4 → NV_1000.mp4)
-• Violence (Bạo lực): 1,000 video (V_1.mp4 → V_1000.mp4)
-• Độ dài trung bình clip: 16 frames được trích xuất đều (uniform temporal sampling), resize về 224 × 224 và chuẩn hóa theo phân phối ImageNet.
-──────
+Tập dữ liệu SCVD sau khi loại bỏ nhóm **Weaponized** tập trung vào phân loại 2 hành vi chuẩn:
+- **NonViolence (Bình thường / An toàn)**: Các hoạt động sinh hoạt, đi lại, chơi đùa bình thường.
+- **Violence (Bạo lực thể chất / Ẩu đả)**: Hành vi đánh, đấm, đá, xô xát giữa người với người.
 
-### 2. Bảng Chỉ Số Đánh Giá Chi Tiết (Tại Ngưỡng Mặc Định Threshold = 0.50)
+### Thống kê số lượng mẫu:
+| Phân loại tập dữ liệu | NonViolence (Normal) | Violence | Tổng cộng |
+|---|---|---|---|
+| **Toàn bộ Dataset (Archive)** | 1,287 video | 1,199 video | **2,486 video** |
+| **Tập Test (Sec Split)** | 169 video | 118 video | **287 video** |
+| **Tập Test (Full Clip Converted)** | 46 video | 12 video | **58 video** |
 
-Chỉ số (Metric) │ Toàn Bộ Dataset │ Lớp NonViolence │ Lớp Violence
-────────────────────────────────────────────┼────────────────────────────────────────────┼────────────────────────────────────────────┼───────────────────────────────────────────
-Độ chính xác (Accuracy) │ 84.75% │ — │ —
-Độ chính xác dự đoán (Precision) │ — │ 89.99% │ 80.73%
-Độ bao phủ / Nhạy (Recall) │ — │ 78.20% │ 91.30%
-F1-Score │ 0.8468 (Macro) │ 0.8368 │ 0.8569
-ROC - AUC Score │ 0.9216 (Khả năng phân tách nhãn cực mạnh) │ — │ —
-Số lượng mẫu (Support) │ 2,000 video │ 1,000 video │ 1,000 video
-──────
+- **Tiền xử lý**: Trích xuất 8 frames/clip, resize về `172 × 172`, chuẩn hóa RGB `[0.0, 1.0]`.
+- **Mô hình**: MoViNet-A0 Causal + MIL Head (`model_20.pt`).
 
-### 3. Ma Trận Nhầm Lẫn (Confusion Matrix)
+---
 
-                                DỰ ĐOÁN (PREDICTED)
-                         NonViolence          Violence
-    THỰC TẾ  NonViolence    782 (TN)            218 (FP)
-    (TRUE)   Violence        87 (FN)            913 (TP)
+## 2. Kết Quả Đánh Giá Trên Tập Kiểm Thử (Test Set - Sec Split)
 
-• True Positives (TP - Bắt đúng bạo lực): 913 / 1,000 video (đạt 91.30%).
-• False Negatives (FN - Bỏ sót bạo lực): 87 / 1,000 video (tỷ lệ bỏ sót chỉ 8.70%).
-• True Negatives (TN - Nhận diện đúng an toàn): 782 / 1,000 video (78.20%).
-• False Positives (FP - Báo động giả): 218 / 1,000 video (21.80% - chủ yếu ở các hành động cử động nhanh, đùa nghịch).
-──────
+Tại ngưỡng quyết định tiêu chuẩn (**Threshold = 0.50**):
 
-### 4. Phân Bố Xác Suất Dự Đoán (Probability Distribution)
+| Chỉ số (Metric) | Toàn Bộ Test Set | Lớp NonViolence | Lớp Violence |
+|---|---|---|---|
+| **Độ chính xác (Accuracy)** | **85.02%** | — | — |
+| **Độ chính xác dự đoán (Precision)** | — | **80.29%** | **97.47%** |
+| **Độ bao phủ / Nhạy (Recall)** | — | **98.82%** | **65.25%** |
+| **F1-Score** | **0.8338 (Macro)** | **0.8859** | **0.7817** |
+| **Số lượng mẫu (Support)** | 287 video | 169 video | 118 video |
 
-• Video Bạo Lực (Violence Dataset):
-• Xác suất trung bình gán nhãn Violence: 𝟖𝟖.𝟗𝟑%
-• Trung vị (Median confidence): 𝟗𝟗.𝟓𝟕% (Mô hình nhận diện hành vi đánh đấm, ẩu đả với độ tự tin áp đảo).
-• Video Phi Bạo Lực (NonViolence Dataset):
-• Xác suất trung bình gán nhãn Violence: 𝟐𝟑.𝟖𝟎%
-• Trung vị (Median confidence): 𝟑.𝟗𝟒% (Phần lớn video sinh hoạt bình thường có xác suất bạo lực dưới 5%).
+### Ma trận nhầm lẫn (Confusion Matrix - Test Set):
+```
+                       DỰ ĐOÁN (PREDICTED)
+                    NonViolence       Violence
+THỰC TẾ NonViolence   167 (TN)          2 (FP)
+(TRUE)  Violence       41 (FN)         77 (TP)
+```
+- **False Positives (Báo động giả)**: Chỉ **2 / 169** video an toàn bị báo nhầm (tỷ lệ FP chỉ **1.18%**, độ chính xác khi dự đoán Violence đạt cực cao **97.47%**).
+- **True Positives (Phát hiện đúng)**: 77 / 118 video bạo lực được phát hiện chính xác.
 
-──────
+---
 
-### 5. Khảo Sát Độ Nhạy Theo Ngưỡng Quyết Định (Threshold Sensitivity)
+## 3. Kết Quả Đánh Giá Trên Toàn Bộ Dữ Liệu (Full Dataset: 2,486 Video)
 
-Tùy theo bài toán thực tế triển khai (ưu tiên giảm báo động giả hay ưu tiên tuyệt đối không bỏ sót bạo lực), có thể linh hoạt chọn ngưỡng:
+Tại ngưỡng tiêu chuẩn (**Threshold = 0.50**):
 
-     Ngưỡng (Threshold)    │        Accuracy         │        Macro F1         │  Precision (Violence)  │   Recall (Violence)    │ Precision (NonViolence) │  Recall (NonViolence)
+| Chỉ số (Metric) | Toàn Bộ Dataset | Lớp NonViolence | Lớp Violence |
+|---|---|---|---|
+| **Độ chính xác (Accuracy)** | **78.92%** | — | — |
+| **Precision** | — | **75.15%** | **84.83%** |
+| **Recall** | — | **88.58%** | **68.56%** |
+| **Macro F1-Score** | **0.7857** | **0.8131** | **0.7583** |
+| **Tổng số video** | 2,486 video | 1,287 video | 1,199 video |
 
-─────────────────────────┼─────────────────────────┼─────────────────────────┼────────────────────────┼────────────────────────┼─────────────────────────┼────────────────────────
-0.20 │ 81.65% │ 0.8134 │ 75.18% │ 94.50% │ 92.60% │ 68.80%
-0.30 │ 83.10% │ 0.8291 │ 77.36% │ 93.60% │ 91.90% │ 72.60%
-0.40 │ 84.05% │ 0.8394 │ 79.28% │ 92.20% │ 90.68% │ 75.90%
-0.50 (Default) │ 84.75% │ 0.8468 │ 80.73% │ 91.30% │ 89.99% │ 78.20%
-0.60 (Tối ưu Acc) │ 85.35% │ 0.8532 │ 82.46% │ 89.80% │ 88.80% │ 80.90%
-0.70 │ 85.20% │ 0.8519 │ 83.46% │ 87.80% │ 87.13% │ 82.60%
-0.80 (Giảm False Alarm) │ 84.70% │ 0.8470 │ 85.34% │ 83.80% │ 84.09% │ 85.60%
-──────
+### Ma trận nhầm lẫn (Confusion Matrix - Full Dataset):
+```
+                       DỰ ĐOÁN (PREDICTED)
+                    NonViolence       Violence
+THỰC TẾ NonViolence  1,140 (TN)        147 (FP)
+(TRUE)  Violence       377 (FN)        822 (TP)
+```
 
-### 6. File Báo Cáo Chi Tiết
+---
 
-Toàn bộ log inference chi tiết (xác suất của từng video trong số 2,000 video kèm latency) đã được xuất và lưu tại:
+## 4. Khảo Sát Độ Nhạy Theo Ngưỡng Quyết Định (Threshold Sensitivity)
 
-• File kết quả đầy đủ: final_evaluation_report.json
-• Script đánh giá: fast_eval_all.py
+### A. Trên Toàn Bộ Dataset (2,486 Video):
+| Threshold | Accuracy | Macro F1 | Prec (Violence) | Recall (Violence) | Prec (NonViolence) | Recall (NonViolence) |
+|---|---|---|---|---|---|---|
+| **0.30** | **79.49%** | **0.7921** | 84.48% | 70.39% | 76.13% | 87.96% |
+| **0.40** | 79.24% | 0.7893 | 84.67% | 69.56% | 75.68% | 88.27% |
+| **0.50 (Default)** | 78.92% | 0.7857 | 84.83% | 68.56% | 75.15% | 88.58% |
+| **0.60** | 78.60% | 0.7821 | 84.99% | 67.56% | 74.62% | 88.89% |
+| **0.70** | 78.36% | 0.7791 | 85.42% | 66.47% | 74.11% | 89.43% |
+
+### B. Trên Tập Test Set (287 Video):
+| Threshold | Accuracy | Macro F1 | Prec (Violence) | Recall (Violence) | Prec (NonViolence) | Recall (NonViolence) |
+|---|---|---|---|---|---|---|
+| **0.30** | 85.02% | 0.8354 | 95.18% | 66.95% | 80.88% | 97.63% |
+| **0.40 (Tối ưu)** | **85.37%** | **0.8389** | **96.34%** | **66.95%** | **80.98%** | **98.22%** |
+| **0.50 (Default)** | 85.02% | 0.8338 | 97.47% | 65.25% | 80.29% | 98.82% |
+| **0.60** | 84.67% | 0.8296 | 97.44% | 64.41% | 79.90% | 98.82% |
+| **0.70** | 84.32% | 0.8252 | 97.40% | 63.56% | 79.52% | 98.82% |
+
+---
+
+## 5. Tốc Độ & Hiệu Năng Tính Toán (Latency Benchmark)
+
+| Phần cứng kiểm thử | Batch Size | Tốc độ suy luận | Độ trễ trung bình / video |
+|---|---|---|---|
+| **CPU (15 threads)** | 32 | **11.70 video/giây** | **~85.4 ms** |
+| **CPU (Single clip batch 1)** | 1 | **~18.6 fps** | **~53.7 ms** |
+
+---
+
+## 6. Files Kết Quả Chi Tiết
+- Full evaluation log JSON: `violence_detection/src/CodeBase/Final_Deployment/full_evaluation_results.json`
+- Test split evaluation log JSON: `violence_detection/src/CodeBase/Final_Deployment/test_sec_split_results.json`
+- Script thực thi: `violence_detection/src/CodeBase/Final_Deployment/evaluate_all.py`

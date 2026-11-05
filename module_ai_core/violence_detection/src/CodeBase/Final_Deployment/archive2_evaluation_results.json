@@ -1,0 +1,2151 @@
+{
+  "metadata": {
+    "archive_dir": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2",
+    "model_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/src/CodeBase/Final_Deployment/model_20.pt",
+    "total_unique_videos": 201,
+    "num_violence": 100,
+    "num_non_violence": 101,
+    "total_inference_time_seconds": 18.94,
+    "avg_latency_ms_per_video": 63.59,
+    "device": "cpu"
+  },
+  "threshold_evaluations": {
+    "0.3": {
+      "threshold": 0.3,
+      "accuracy": 0.4378,
+      "macro_f1": 0.3045,
+      "violence": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "true_positives": 0,
+        "false_negatives": 100
+      },
+      "non_violence": {
+        "precision": 0.4681,
+        "recall": 0.8713,
+        "f1_score": 0.609,
+        "true_negatives": 88,
+        "false_positives": 13
+      },
+      "confusion_matrix": {
+        "TP_Violence": 0,
+        "FN_Violence_as_NV": 100,
+        "TN_NonViolence": 88,
+        "FP_NV_as_Violence": 13
+      }
+    },
+    "0.4": {
+      "threshold": 0.4,
+      "accuracy": 0.4527,
+      "macro_f1": 0.3116,
+      "violence": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "true_positives": 0,
+        "false_negatives": 100
+      },
+      "non_violence": {
+        "precision": 0.4764,
+        "recall": 0.901,
+        "f1_score": 0.6233,
+        "true_negatives": 91,
+        "false_positives": 10
+      },
+      "confusion_matrix": {
+        "TP_Violence": 0,
+        "FN_Violence_as_NV": 100,
+        "TN_NonViolence": 91,
+        "FP_NV_as_Violence": 10
+      }
+    },
+    "0.5": {
+      "threshold": 0.5,
+      "accuracy": 0.4527,
+      "macro_f1": 0.3116,
+      "violence": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "true_positives": 0,
+        "false_negatives": 100
+      },
+      "non_violence": {
+        "precision": 0.4764,
+        "recall": 0.901,
+        "f1_score": 0.6233,
+        "true_negatives": 91,
+        "false_positives": 10
+      },
+      "confusion_matrix": {
+        "TP_Violence": 0,
+        "FN_Violence_as_NV": 100,
+        "TN_NonViolence": 91,
+        "FP_NV_as_Violence": 10
+      }
+    },
+    "0.6": {
+      "threshold": 0.6,
+      "accuracy": 0.4527,
+      "macro_f1": 0.3116,
+      "violence": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "true_positives": 0,
+        "false_negatives": 100
+      },
+      "non_violence": {
+        "precision": 0.4764,
+        "recall": 0.901,
+        "f1_score": 0.6233,
+        "true_negatives": 91,
+        "false_positives": 10
+      },
+      "confusion_matrix": {
+        "TP_Violence": 0,
+        "FN_Violence_as_NV": 100,
+        "TN_NonViolence": 91,
+        "FP_NV_as_Violence": 10
+      }
+    },
+    "0.7": {
+      "threshold": 0.7,
+      "accuracy": 0.4527,
+      "macro_f1": 0.3116,
+      "violence": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "true_positives": 0,
+        "false_negatives": 100
+      },
+      "non_violence": {
+        "precision": 0.4764,
+        "recall": 0.901,
+        "f1_score": 0.6233,
+        "true_negatives": 91,
+        "false_positives": 10
+      },
+      "confusion_matrix": {
+        "TP_Violence": 0,
+        "FN_Violence_as_NV": 100,
+        "TN_NonViolence": 91,
+        "FP_NV_as_Violence": 10
+      }
+    }
+  },
+  "results": [
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/1.mpg",
+      "filename": "1.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999781,
+      "prob_violence": 0.000219,
+      "valid_video": true,
+      "latency_ms": 59.13
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/10.mpg",
+      "filename": "10.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999998,
+      "prob_violence": 2e-06,
+      "valid_video": true,
+      "latency_ms": 59.13
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/100.mpg",
+      "filename": "100.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 59.13
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/11.mpg",
+      "filename": "11.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999876,
+      "prob_violence": 0.000124,
+      "valid_video": true,
+      "latency_ms": 59.13
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/12 (1).mpg",
+      "filename": "12 (1).mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.994416,
+      "prob_violence": 0.005584,
+      "valid_video": true,
+      "latency_ms": 59.13
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/13.mpg",
+      "filename": "13.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999999,
+      "prob_violence": 1e-06,
+      "valid_video": true,
+      "latency_ms": 59.13
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/14.mpg",
+      "filename": "14.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.983908,
+      "prob_violence": 0.016092,
+      "valid_video": true,
+      "latency_ms": 59.13
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/15.mpg",
+      "filename": "15.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999992,
+      "prob_violence": 8e-06,
+      "valid_video": true,
+      "latency_ms": 59.13
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/16.mpg",
+      "filename": "16.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999987,
+      "prob_violence": 1.3e-05,
+      "valid_video": true,
+      "latency_ms": 59.13
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/17.mpg",
+      "filename": "17.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999982,
+      "prob_violence": 1.8e-05,
+      "valid_video": true,
+      "latency_ms": 59.13
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/18.mpg",
+      "filename": "18.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.99996,
+      "prob_violence": 4e-05,
+      "valid_video": true,
+      "latency_ms": 59.13
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/19.mpg",
+      "filename": "19.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999844,
+      "prob_violence": 0.000156,
+      "valid_video": true,
+      "latency_ms": 59.13
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/2.mpg",
+      "filename": "2.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.002121,
+      "prob_violence": 0.997879,
+      "valid_video": true,
+      "latency_ms": 59.13
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/20 (1).mpg",
+      "filename": "20 (1).mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 9.3e-05,
+      "prob_violence": 0.999907,
+      "valid_video": true,
+      "latency_ms": 59.13
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/21.mpg",
+      "filename": "21.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.9996,
+      "prob_violence": 0.0004,
+      "valid_video": true,
+      "latency_ms": 59.13
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/22.mpg",
+      "filename": "22.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.976938,
+      "prob_violence": 0.023062,
+      "valid_video": true,
+      "latency_ms": 59.13
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/23.mpg",
+      "filename": "23.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 52.98
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/24.mpg",
+      "filename": "24.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.99999,
+      "prob_violence": 1e-05,
+      "valid_video": true,
+      "latency_ms": 52.98
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/25.mpg",
+      "filename": "25.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999998,
+      "prob_violence": 2e-06,
+      "valid_video": true,
+      "latency_ms": 52.98
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/26 (1).mpg",
+      "filename": "26 (1).mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.000828,
+      "prob_violence": 0.999172,
+      "valid_video": true,
+      "latency_ms": 52.98
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/27.mpg",
+      "filename": "27.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.998921,
+      "prob_violence": 0.001079,
+      "valid_video": true,
+      "latency_ms": 52.98
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/28.mpg",
+      "filename": "28.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.997797,
+      "prob_violence": 0.002203,
+      "valid_video": true,
+      "latency_ms": 52.98
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/29.mpg",
+      "filename": "29.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 52.98
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/3.mpg",
+      "filename": "3.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.991255,
+      "prob_violence": 0.008745,
+      "valid_video": true,
+      "latency_ms": 52.98
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/30.mpg",
+      "filename": "30.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.695828,
+      "prob_violence": 0.304172,
+      "valid_video": true,
+      "latency_ms": 52.98
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/31.mpg",
+      "filename": "31.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999693,
+      "prob_violence": 0.000307,
+      "valid_video": true,
+      "latency_ms": 52.98
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/32.mpg",
+      "filename": "32.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.99941,
+      "prob_violence": 0.00059,
+      "valid_video": true,
+      "latency_ms": 52.98
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/33 (1).mpg",
+      "filename": "33 (1).mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.95836,
+      "prob_violence": 0.04164,
+      "valid_video": true,
+      "latency_ms": 52.98
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/33.mpg",
+      "filename": "33.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 1.0,
+      "prob_violence": 0.0,
+      "valid_video": true,
+      "latency_ms": 52.98
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/34.mpg",
+      "filename": "34.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.992251,
+      "prob_violence": 0.007749,
+      "valid_video": true,
+      "latency_ms": 52.98
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/35.mpg",
+      "filename": "35.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999992,
+      "prob_violence": 8e-06,
+      "valid_video": true,
+      "latency_ms": 52.98
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/36.mpg",
+      "filename": "36.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 1.0,
+      "prob_violence": 0.0,
+      "valid_video": true,
+      "latency_ms": 52.98
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/37.mpg",
+      "filename": "37.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999999,
+      "prob_violence": 1e-06,
+      "valid_video": true,
+      "latency_ms": 51.61
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/38.mpg",
+      "filename": "38.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999999,
+      "prob_violence": 1e-06,
+      "valid_video": true,
+      "latency_ms": 51.61
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/39.mpg",
+      "filename": "39.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999999,
+      "prob_violence": 1e-06,
+      "valid_video": true,
+      "latency_ms": 51.61
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/4 (1).mpg",
+      "filename": "4 (1).mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.997661,
+      "prob_violence": 0.002339,
+      "valid_video": true,
+      "latency_ms": 51.61
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/40.mpg",
+      "filename": "40.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.99985,
+      "prob_violence": 0.00015,
+      "valid_video": true,
+      "latency_ms": 51.61
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/41 (1).mpg",
+      "filename": "41 (1).mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.02571,
+      "prob_violence": 0.97429,
+      "valid_video": true,
+      "latency_ms": 51.61
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/42 (1).mpg",
+      "filename": "42 (1).mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.774778,
+      "prob_violence": 0.225222,
+      "valid_video": true,
+      "latency_ms": 51.61
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/43 (1).mpg",
+      "filename": "43 (1).mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.000892,
+      "prob_violence": 0.999108,
+      "valid_video": true,
+      "latency_ms": 51.61
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/44.mpg",
+      "filename": "44.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999294,
+      "prob_violence": 0.000706,
+      "valid_video": true,
+      "latency_ms": 51.61
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/45.mpg",
+      "filename": "45.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 51.61
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/46.mpg",
+      "filename": "46.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.995116,
+      "prob_violence": 0.004884,
+      "valid_video": true,
+      "latency_ms": 51.61
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/47.mpg",
+      "filename": "47.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.976248,
+      "prob_violence": 0.023752,
+      "valid_video": true,
+      "latency_ms": 51.61
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/48.mpg",
+      "filename": "48.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999584,
+      "prob_violence": 0.000416,
+      "valid_video": true,
+      "latency_ms": 51.61
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/49.mpg",
+      "filename": "49.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.995498,
+      "prob_violence": 0.004502,
+      "valid_video": true,
+      "latency_ms": 51.61
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/5.mpg",
+      "filename": "5.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.99788,
+      "prob_violence": 0.00212,
+      "valid_video": true,
+      "latency_ms": 51.61
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/50.mpg",
+      "filename": "50.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999941,
+      "prob_violence": 5.9e-05,
+      "valid_video": true,
+      "latency_ms": 51.61
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/51.mpg",
+      "filename": "51.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.99802,
+      "prob_violence": 0.00198,
+      "valid_video": true,
+      "latency_ms": 44.95
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/52.mpg",
+      "filename": "52.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.000279,
+      "prob_violence": 0.999721,
+      "valid_video": true,
+      "latency_ms": 44.95
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/53.mpg",
+      "filename": "53.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.936877,
+      "prob_violence": 0.063123,
+      "valid_video": true,
+      "latency_ms": 44.95
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/54.mpg",
+      "filename": "54.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.835397,
+      "prob_violence": 0.164603,
+      "valid_video": true,
+      "latency_ms": 44.95
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/55.mpg",
+      "filename": "55.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.677934,
+      "prob_violence": 0.322066,
+      "valid_video": true,
+      "latency_ms": 44.95
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/56.mpg",
+      "filename": "56.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.708806,
+      "prob_violence": 0.291194,
+      "valid_video": true,
+      "latency_ms": 44.95
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/57.mpg",
+      "filename": "57.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.997503,
+      "prob_violence": 0.002497,
+      "valid_video": true,
+      "latency_ms": 44.95
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/58.mpg",
+      "filename": "58.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.998405,
+      "prob_violence": 0.001595,
+      "valid_video": true,
+      "latency_ms": 44.95
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/59.mpg",
+      "filename": "59.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999676,
+      "prob_violence": 0.000324,
+      "valid_video": true,
+      "latency_ms": 44.95
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/6.mpg",
+      "filename": "6.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999995,
+      "prob_violence": 5e-06,
+      "valid_video": true,
+      "latency_ms": 44.95
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/60.mpg",
+      "filename": "60.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.001199,
+      "prob_violence": 0.998801,
+      "valid_video": true,
+      "latency_ms": 44.95
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/61.mpg",
+      "filename": "61.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.000118,
+      "prob_violence": 0.999882,
+      "valid_video": true,
+      "latency_ms": 44.95
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/62.mpg",
+      "filename": "62.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.957947,
+      "prob_violence": 0.042053,
+      "valid_video": true,
+      "latency_ms": 44.95
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/63.mpg",
+      "filename": "63.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.048336,
+      "prob_violence": 0.951664,
+      "valid_video": true,
+      "latency_ms": 44.95
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/64.mpg",
+      "filename": "64.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999999,
+      "prob_violence": 1e-06,
+      "valid_video": true,
+      "latency_ms": 44.95
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/65.mpg",
+      "filename": "65.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999945,
+      "prob_violence": 5.5e-05,
+      "valid_video": true,
+      "latency_ms": 44.95
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/66.mpg",
+      "filename": "66.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999539,
+      "prob_violence": 0.000461,
+      "valid_video": true,
+      "latency_ms": 46.1
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/67 (1).mpg",
+      "filename": "67 (1).mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.996405,
+      "prob_violence": 0.003595,
+      "valid_video": true,
+      "latency_ms": 46.1
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/68.mpg",
+      "filename": "68.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999936,
+      "prob_violence": 6.4e-05,
+      "valid_video": true,
+      "latency_ms": 46.1
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/69.mpg",
+      "filename": "69.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999972,
+      "prob_violence": 2.8e-05,
+      "valid_video": true,
+      "latency_ms": 46.1
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/7.mpg",
+      "filename": "7.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999999,
+      "prob_violence": 1e-06,
+      "valid_video": true,
+      "latency_ms": 46.1
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/70.mpg",
+      "filename": "70.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999776,
+      "prob_violence": 0.000224,
+      "valid_video": true,
+      "latency_ms": 46.1
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/71avi.mpg",
+      "filename": "71avi.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999998,
+      "prob_violence": 2e-06,
+      "valid_video": true,
+      "latency_ms": 46.1
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/72.mpg",
+      "filename": "72.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999986,
+      "prob_violence": 1.4e-05,
+      "valid_video": true,
+      "latency_ms": 46.1
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/73.mpg",
+      "filename": "73.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.995843,
+      "prob_violence": 0.004157,
+      "valid_video": true,
+      "latency_ms": 46.1
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/74.mpg",
+      "filename": "74.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999973,
+      "prob_violence": 2.7e-05,
+      "valid_video": true,
+      "latency_ms": 46.1
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/75.mpg",
+      "filename": "75.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999726,
+      "prob_violence": 0.000274,
+      "valid_video": true,
+      "latency_ms": 46.1
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/76.mpg",
+      "filename": "76.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999974,
+      "prob_violence": 2.6e-05,
+      "valid_video": true,
+      "latency_ms": 46.1
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/77.mpg",
+      "filename": "77.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999979,
+      "prob_violence": 2.1e-05,
+      "valid_video": true,
+      "latency_ms": 46.1
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/78.mpg",
+      "filename": "78.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999998,
+      "prob_violence": 2e-06,
+      "valid_video": true,
+      "latency_ms": 46.1
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/79.mpg",
+      "filename": "79.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.943832,
+      "prob_violence": 0.056168,
+      "valid_video": true,
+      "latency_ms": 46.1
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/8.mpg",
+      "filename": "8.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999998,
+      "prob_violence": 2e-06,
+      "valid_video": true,
+      "latency_ms": 46.1
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/80.mpg",
+      "filename": "80.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999932,
+      "prob_violence": 6.8e-05,
+      "valid_video": true,
+      "latency_ms": 50.52
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/81.mpg",
+      "filename": "81.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 1.0,
+      "prob_violence": 0.0,
+      "valid_video": true,
+      "latency_ms": 50.52
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/82.mpg",
+      "filename": "82.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999999,
+      "prob_violence": 1e-06,
+      "valid_video": true,
+      "latency_ms": 50.52
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/83.mpg",
+      "filename": "83.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.888646,
+      "prob_violence": 0.111354,
+      "valid_video": true,
+      "latency_ms": 50.52
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/84.mpg",
+      "filename": "84.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.996711,
+      "prob_violence": 0.003289,
+      "valid_video": true,
+      "latency_ms": 50.52
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/85.mpg",
+      "filename": "85.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999933,
+      "prob_violence": 6.7e-05,
+      "valid_video": true,
+      "latency_ms": 50.52
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/86.mpg",
+      "filename": "86.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.626497,
+      "prob_violence": 0.373503,
+      "valid_video": true,
+      "latency_ms": 50.52
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/87.mpg",
+      "filename": "87.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999816,
+      "prob_violence": 0.000184,
+      "valid_video": true,
+      "latency_ms": 50.52
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/88.mpg",
+      "filename": "88.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999982,
+      "prob_violence": 1.8e-05,
+      "valid_video": true,
+      "latency_ms": 50.52
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/89.mpg",
+      "filename": "89.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999732,
+      "prob_violence": 0.000268,
+      "valid_video": true,
+      "latency_ms": 50.52
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/9.mpg",
+      "filename": "9.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999996,
+      "prob_violence": 4e-06,
+      "valid_video": true,
+      "latency_ms": 50.52
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/90.mpg",
+      "filename": "90.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999749,
+      "prob_violence": 0.000251,
+      "valid_video": true,
+      "latency_ms": 50.52
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/91.mpg",
+      "filename": "91.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.94299,
+      "prob_violence": 0.05701,
+      "valid_video": true,
+      "latency_ms": 50.52
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/92.mpg",
+      "filename": "92.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999972,
+      "prob_violence": 2.8e-05,
+      "valid_video": true,
+      "latency_ms": 50.52
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/93.mpg",
+      "filename": "93.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.995843,
+      "prob_violence": 0.004157,
+      "valid_video": true,
+      "latency_ms": 50.52
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/94.mpg",
+      "filename": "94.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999973,
+      "prob_violence": 2.7e-05,
+      "valid_video": true,
+      "latency_ms": 50.52
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/95.mpg",
+      "filename": "95.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.164243,
+      "prob_violence": 0.835757,
+      "valid_video": true,
+      "latency_ms": 52.53
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/96.mpg",
+      "filename": "96.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.996297,
+      "prob_violence": 0.003703,
+      "valid_video": true,
+      "latency_ms": 52.53
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/97.mpg",
+      "filename": "97.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999927,
+      "prob_violence": 7.3e-05,
+      "valid_video": true,
+      "latency_ms": 52.53
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/98.mpg",
+      "filename": "98.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999965,
+      "prob_violence": 3.5e-05,
+      "valid_video": true,
+      "latency_ms": 52.53
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/noFights/99.mpg",
+      "filename": "99.mpg",
+      "ground_truth_label": 0,
+      "ground_truth_name": "NonViolence",
+      "prob_non_violence": 0.999893,
+      "prob_violence": 0.000107,
+      "valid_video": true,
+      "latency_ms": 52.53
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi1.avi",
+      "filename": "newfi1.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.99998,
+      "prob_violence": 2e-05,
+      "valid_video": true,
+      "latency_ms": 52.53
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi10.avi",
+      "filename": "newfi10.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999993,
+      "prob_violence": 7e-06,
+      "valid_video": true,
+      "latency_ms": 52.53
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi100.avi",
+      "filename": "newfi100.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999986,
+      "prob_violence": 1.4e-05,
+      "valid_video": true,
+      "latency_ms": 52.53
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi11.avi",
+      "filename": "newfi11.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999981,
+      "prob_violence": 1.9e-05,
+      "valid_video": true,
+      "latency_ms": 52.53
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi12.avi",
+      "filename": "newfi12.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999981,
+      "prob_violence": 1.9e-05,
+      "valid_video": true,
+      "latency_ms": 52.53
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi13.avi",
+      "filename": "newfi13.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999981,
+      "prob_violence": 1.9e-05,
+      "valid_video": true,
+      "latency_ms": 52.53
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi14.avi",
+      "filename": "newfi14.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999981,
+      "prob_violence": 1.9e-05,
+      "valid_video": true,
+      "latency_ms": 52.53
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi15.avi",
+      "filename": "newfi15.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999981,
+      "prob_violence": 1.9e-05,
+      "valid_video": true,
+      "latency_ms": 52.53
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi16.avi",
+      "filename": "newfi16.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999982,
+      "prob_violence": 1.8e-05,
+      "valid_video": true,
+      "latency_ms": 52.53
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi17.avi",
+      "filename": "newfi17.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999982,
+      "prob_violence": 1.8e-05,
+      "valid_video": true,
+      "latency_ms": 52.53
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi18.avi",
+      "filename": "newfi18.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999982,
+      "prob_violence": 1.8e-05,
+      "valid_video": true,
+      "latency_ms": 52.53
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi19.avi",
+      "filename": "newfi19.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 60.74
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi2.avi",
+      "filename": "newfi2.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999998,
+      "prob_violence": 2e-06,
+      "valid_video": true,
+      "latency_ms": 60.74
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi20.avi",
+      "filename": "newfi20.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999998,
+      "prob_violence": 2e-06,
+      "valid_video": true,
+      "latency_ms": 60.74
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi21.avi",
+      "filename": "newfi21.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999998,
+      "prob_violence": 2e-06,
+      "valid_video": true,
+      "latency_ms": 60.74
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi22.avi",
+      "filename": "newfi22.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999998,
+      "prob_violence": 2e-06,
+      "valid_video": true,
+      "latency_ms": 60.74
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi23.avi",
+      "filename": "newfi23.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999918,
+      "prob_violence": 8.2e-05,
+      "valid_video": true,
+      "latency_ms": 60.74
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi24.avi",
+      "filename": "newfi24.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999992,
+      "prob_violence": 8e-06,
+      "valid_video": true,
+      "latency_ms": 60.74
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi25.avi",
+      "filename": "newfi25.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 60.74
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi26.avi",
+      "filename": "newfi26.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 60.74
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi27.avi",
+      "filename": "newfi27.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999981,
+      "prob_violence": 1.9e-05,
+      "valid_video": true,
+      "latency_ms": 60.74
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi28.avi",
+      "filename": "newfi28.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999948,
+      "prob_violence": 5.2e-05,
+      "valid_video": true,
+      "latency_ms": 60.74
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi29.avi",
+      "filename": "newfi29.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999538,
+      "prob_violence": 0.000462,
+      "valid_video": true,
+      "latency_ms": 60.74
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi3.avi",
+      "filename": "newfi3.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999628,
+      "prob_violence": 0.000372,
+      "valid_video": true,
+      "latency_ms": 60.74
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi30.avi",
+      "filename": "newfi30.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.99974,
+      "prob_violence": 0.00026,
+      "valid_video": true,
+      "latency_ms": 60.74
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi31.avi",
+      "filename": "newfi31.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.99974,
+      "prob_violence": 0.00026,
+      "valid_video": true,
+      "latency_ms": 60.74
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi32.avi",
+      "filename": "newfi32.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.99974,
+      "prob_violence": 0.00026,
+      "valid_video": true,
+      "latency_ms": 60.74
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi33.avi",
+      "filename": "newfi33.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999995,
+      "prob_violence": 5e-06,
+      "valid_video": true,
+      "latency_ms": 78.55
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi34.avi",
+      "filename": "newfi34.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999995,
+      "prob_violence": 5e-06,
+      "valid_video": true,
+      "latency_ms": 78.55
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi35.avi",
+      "filename": "newfi35.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999995,
+      "prob_violence": 5e-06,
+      "valid_video": true,
+      "latency_ms": 78.55
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi36.avi",
+      "filename": "newfi36.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999995,
+      "prob_violence": 5e-06,
+      "valid_video": true,
+      "latency_ms": 78.55
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi37.avi",
+      "filename": "newfi37.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999995,
+      "prob_violence": 5e-06,
+      "valid_video": true,
+      "latency_ms": 78.55
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi38.avi",
+      "filename": "newfi38.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999995,
+      "prob_violence": 5e-06,
+      "valid_video": true,
+      "latency_ms": 78.55
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi39.avi",
+      "filename": "newfi39.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 78.55
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi4.avi",
+      "filename": "newfi4.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999365,
+      "prob_violence": 0.000635,
+      "valid_video": true,
+      "latency_ms": 78.55
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi40.avi",
+      "filename": "newfi40.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 78.55
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi41.avi",
+      "filename": "newfi41.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999985,
+      "prob_violence": 1.5e-05,
+      "valid_video": true,
+      "latency_ms": 78.55
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi42.avi",
+      "filename": "newfi42.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999845,
+      "prob_violence": 0.000155,
+      "valid_video": true,
+      "latency_ms": 78.55
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi43.avi",
+      "filename": "newfi43.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999845,
+      "prob_violence": 0.000155,
+      "valid_video": true,
+      "latency_ms": 78.55
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi44.avi",
+      "filename": "newfi44.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999845,
+      "prob_violence": 0.000155,
+      "valid_video": true,
+      "latency_ms": 78.55
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi45.avi",
+      "filename": "newfi45.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999845,
+      "prob_violence": 0.000155,
+      "valid_video": true,
+      "latency_ms": 78.55
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi46.avi",
+      "filename": "newfi46.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999845,
+      "prob_violence": 0.000155,
+      "valid_video": true,
+      "latency_ms": 78.55
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi47.avi",
+      "filename": "newfi47.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999845,
+      "prob_violence": 0.000155,
+      "valid_video": true,
+      "latency_ms": 78.55
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi48.avi",
+      "filename": "newfi48.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 80.27
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi49.avi",
+      "filename": "newfi49.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 80.27
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi5.avi",
+      "filename": "newfi5.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 80.27
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi50.avi",
+      "filename": "newfi50.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 80.27
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi51.avi",
+      "filename": "newfi51.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 80.27
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi52.avi",
+      "filename": "newfi52.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 80.27
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi53.avi",
+      "filename": "newfi53.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 80.27
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi54.avi",
+      "filename": "newfi54.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 80.27
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi55.avi",
+      "filename": "newfi55.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 80.27
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi56.avi",
+      "filename": "newfi56.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 80.27
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi57.avi",
+      "filename": "newfi57.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 80.27
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi58.avi",
+      "filename": "newfi58.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 80.27
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi59.avi",
+      "filename": "newfi59.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 80.27
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi6.avi",
+      "filename": "newfi6.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 80.27
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi60.avi",
+      "filename": "newfi60.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999975,
+      "prob_violence": 2.5e-05,
+      "valid_video": true,
+      "latency_ms": 80.27
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi61.avi",
+      "filename": "newfi61.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999984,
+      "prob_violence": 1.6e-05,
+      "valid_video": true,
+      "latency_ms": 80.27
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi62.avi",
+      "filename": "newfi62.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 102.06
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi63.avi",
+      "filename": "newfi63.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 102.06
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi64.avi",
+      "filename": "newfi64.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999946,
+      "prob_violence": 5.4e-05,
+      "valid_video": true,
+      "latency_ms": 102.06
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi65.avi",
+      "filename": "newfi65.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999946,
+      "prob_violence": 5.4e-05,
+      "valid_video": true,
+      "latency_ms": 102.06
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi66.avi",
+      "filename": "newfi66.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999986,
+      "prob_violence": 1.4e-05,
+      "valid_video": true,
+      "latency_ms": 102.06
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi67.avi",
+      "filename": "newfi67.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999986,
+      "prob_violence": 1.4e-05,
+      "valid_video": true,
+      "latency_ms": 102.06
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi68.avi",
+      "filename": "newfi68.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.99999,
+      "prob_violence": 1e-05,
+      "valid_video": true,
+      "latency_ms": 102.06
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi69.avi",
+      "filename": "newfi69.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.99999,
+      "prob_violence": 1e-05,
+      "valid_video": true,
+      "latency_ms": 102.06
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi7.avi",
+      "filename": "newfi7.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.99999,
+      "prob_violence": 1e-05,
+      "valid_video": true,
+      "latency_ms": 102.06
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi70.avi",
+      "filename": "newfi70.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999985,
+      "prob_violence": 1.5e-05,
+      "valid_video": true,
+      "latency_ms": 102.06
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi71.avi",
+      "filename": "newfi71.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999985,
+      "prob_violence": 1.5e-05,
+      "valid_video": true,
+      "latency_ms": 102.06
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi72.avi",
+      "filename": "newfi72.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999985,
+      "prob_violence": 1.5e-05,
+      "valid_video": true,
+      "latency_ms": 102.06
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi73.avi",
+      "filename": "newfi73.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999994,
+      "prob_violence": 6e-06,
+      "valid_video": true,
+      "latency_ms": 102.06
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi74avi.avi",
+      "filename": "newfi74avi.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999981,
+      "prob_violence": 1.9e-05,
+      "valid_video": true,
+      "latency_ms": 102.06
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi75.avi",
+      "filename": "newfi75.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999981,
+      "prob_violence": 1.9e-05,
+      "valid_video": true,
+      "latency_ms": 102.06
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi76.avi",
+      "filename": "newfi76.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999981,
+      "prob_violence": 1.9e-05,
+      "valid_video": true,
+      "latency_ms": 102.06
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi77.avi",
+      "filename": "newfi77.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999996,
+      "prob_violence": 4e-06,
+      "valid_video": true,
+      "latency_ms": 83.22
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi78.avi",
+      "filename": "newfi78.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999996,
+      "prob_violence": 4e-06,
+      "valid_video": true,
+      "latency_ms": 83.22
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi79.avi",
+      "filename": "newfi79.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999996,
+      "prob_violence": 4e-06,
+      "valid_video": true,
+      "latency_ms": 83.22
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi8.avi",
+      "filename": "newfi8.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999975,
+      "prob_violence": 2.5e-05,
+      "valid_video": true,
+      "latency_ms": 83.22
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi80.avi",
+      "filename": "newfi80.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999571,
+      "prob_violence": 0.000429,
+      "valid_video": true,
+      "latency_ms": 83.22
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi81.avi",
+      "filename": "newfi81.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999958,
+      "prob_violence": 4.2e-05,
+      "valid_video": true,
+      "latency_ms": 83.22
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi82.avi",
+      "filename": "newfi82.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999913,
+      "prob_violence": 8.7e-05,
+      "valid_video": true,
+      "latency_ms": 83.22
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi83.avi",
+      "filename": "newfi83.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999913,
+      "prob_violence": 8.7e-05,
+      "valid_video": true,
+      "latency_ms": 83.22
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi84.avi",
+      "filename": "newfi84.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999913,
+      "prob_violence": 8.7e-05,
+      "valid_video": true,
+      "latency_ms": 83.22
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi85.avi",
+      "filename": "newfi85.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999913,
+      "prob_violence": 8.7e-05,
+      "valid_video": true,
+      "latency_ms": 83.22
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi86.avi",
+      "filename": "newfi86.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999913,
+      "prob_violence": 8.7e-05,
+      "valid_video": true,
+      "latency_ms": 83.22
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi87.avi",
+      "filename": "newfi87.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999913,
+      "prob_violence": 8.7e-05,
+      "valid_video": true,
+      "latency_ms": 83.22
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi88.avi",
+      "filename": "newfi88.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999913,
+      "prob_violence": 8.7e-05,
+      "valid_video": true,
+      "latency_ms": 83.22
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi89.avi",
+      "filename": "newfi89.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999913,
+      "prob_violence": 8.7e-05,
+      "valid_video": true,
+      "latency_ms": 83.22
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi9.avi",
+      "filename": "newfi9.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999984,
+      "prob_violence": 1.6e-05,
+      "valid_video": true,
+      "latency_ms": 83.22
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi90.avi",
+      "filename": "newfi90.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999913,
+      "prob_violence": 8.7e-05,
+      "valid_video": true,
+      "latency_ms": 83.22
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi91.avi",
+      "filename": "newfi91.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 64.27
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi92.avi",
+      "filename": "newfi92.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 64.27
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi93.avi",
+      "filename": "newfi93.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999997,
+      "prob_violence": 3e-06,
+      "valid_video": true,
+      "latency_ms": 64.27
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi94.avi",
+      "filename": "newfi94.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999571,
+      "prob_violence": 0.000429,
+      "valid_video": true,
+      "latency_ms": 64.27
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi95.avi",
+      "filename": "newfi95.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999571,
+      "prob_violence": 0.000429,
+      "valid_video": true,
+      "latency_ms": 64.27
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi96.avi",
+      "filename": "newfi96.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999571,
+      "prob_violence": 0.000429,
+      "valid_video": true,
+      "latency_ms": 64.27
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi97.avi",
+      "filename": "newfi97.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999571,
+      "prob_violence": 0.000429,
+      "valid_video": true,
+      "latency_ms": 64.27
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi98.avi",
+      "filename": "newfi98.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.999571,
+      "prob_violence": 0.000429,
+      "valid_video": true,
+      "latency_ms": 64.27
+    },
+    {
+      "video_path": "/home/phuqy/Develop/children-observer/module_ai_core/violence_detection/archive2/fights/newfi99.avi",
+      "filename": "newfi99.avi",
+      "ground_truth_label": 1,
+      "ground_truth_name": "Violence",
+      "prob_non_violence": 0.99969,
+      "prob_violence": 0.00031,
+      "valid_video": true,
+      "latency_ms": 64.27
+    }
+  ]
+}

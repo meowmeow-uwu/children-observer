@@ -1,8 +1,13 @@
 # export_embedded_onnx.py
+"""
+Optimized Embedded / Edge ONNX Export Engine for Violence Detection (VD-MIL MoViNet-A0).
+Generates static, dynamic, graph-simplified, and INT8 quantized ONNX models with parity validation.
+"""
 import os
 import sys
 import argparse
 import time
+import shutil
 import numpy as np
 import torch
 import onnx
@@ -12,23 +17,33 @@ from onnxruntime.quantization import quantize_dynamic, QuantType
 
 # UTF-8 terminal encoding safety on Windows
 if sys.platform == "win32":
-    sys.stdout.reconfigure(encoding="utf-8")
-    sys.stderr.reconfigure(encoding="utf-8")
+    try:
+        sys.stdout.reconfigure(encoding="utf-8")
+        sys.stderr.reconfigure(encoding="utf-8")
+    except Exception:
+        pass
 
-from model_utils import custome_X3D, load_model
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+if SCRIPT_DIR not in sys.path:
+    sys.path.insert(0, SCRIPT_DIR)
+
+from model_utils import load_movinet_classifier, MoViNetViolenceModel
+
 
 def export_embedded(
-    model_path="model.pth",
+    model_path="model_20.pt",
+    movinet_weights_dir="movinet_weights",
     output_dir=".",
     opset_version=16,
     batch_size=1,
-    num_frames=16,
-    spatial_size=224
+    num_frames=8,
+    spatial_size=172
 ):
     print("=" * 80, flush=True)
-    print("   OPTIMIZED EMBEDDED / EDGE ONNX EXPORT ENGINE (PyTorch X3D-M)", flush=True)
+    print("   OPTIMIZED EMBEDDED / EDGE ONNX EXPORT ENGINE (VD-MIL MoViNet-A0)", flush=True)
     print("=" * 80, flush=True)
     print(f"Source PyTorch Checkpoint: {os.path.abspath(model_path)}", flush=True)
+    print(f"Backbone Weights Dir     : {os.path.abspath(movinet_weights_dir)}", flush=True)
     print(f"Output Directory         : {os.path.abspath(output_dir)}", flush=True)
     print(f"Target Opset Version     : {opset_version}", flush=True)
     print(f"Clip Shape (T x H x W)   : {num_frames} frames x {spatial_size}x{spatial_size}", flush=True)
@@ -37,48 +52,56 @@ def export_embedded(
     device = torch.device("cpu")
 
     # 1. Load Model
-    print(f"\n[1/5] Loading PyTorch Model Checkpoint...", flush=True)
-    model = custome_X3D(num_classes=2)
-    model = load_model(model, model_path, device)
-    model.eval()
+    print(f"\n[1/5] Loading PyTorch MoViNet-A0 + MIL Model...", flush=True)
+    full_model = load_movinet_classifier(
+        movinet_weights_dir=movinet_weights_dir,
+        classifier_path=model_path,
+        device="cpu"
+    )
+    full_model.eval()
 
     dummy_static = torch.randn(batch_size, 3, num_frames, spatial_size, spatial_size)
     dummy_np = dummy_static.numpy()
 
+    full_model.clean_activation_buffers()
     with torch.no_grad():
-        torch_output = model(dummy_static).numpy()
+        torch_output = full_model(dummy_static).numpy()
 
     # 2. Export Static Embedded ONNX (Fixed Input Shape for Edge NPU/TensorRT/RKNN)
     static_onnx_path = os.path.join(output_dir, "model_embedded_static.onnx")
     print(f"\n[2/5] Exporting Static Embedded ONNX -> {static_onnx_path}...", flush=True)
+    full_model.clean_activation_buffers()
     torch.onnx.export(
-        model,
+        full_model,
         dummy_static,
         static_onnx_path,
         export_params=True,
         opset_version=opset_version,
         do_constant_folding=True,
         input_names=["input"],
-        output_names=["probabilities"],
+        output_names=["violence_score"],
         dynamo=False
     )
+    # Also save standard alias model.onnx
+    shutil.copyfile(static_onnx_path, os.path.join(output_dir, "model.onnx"))
     print(f"  • Raw static model exported ({os.path.getsize(static_onnx_path)/(1024*1024):.2f} MB)", flush=True)
 
     # 3. Export Dynamic ONNX (for flexible multi-batch streaming)
     dynamic_onnx_path = os.path.join(output_dir, "model_dynamic.onnx")
     print(f"\n[3/5] Exporting Dynamic Batch ONNX -> {dynamic_onnx_path}...", flush=True)
+    full_model.clean_activation_buffers()
     torch.onnx.export(
-        model,
+        full_model,
         dummy_static,
         dynamic_onnx_path,
         export_params=True,
         opset_version=opset_version,
         do_constant_folding=True,
         input_names=["input"],
-        output_names=["probabilities"],
+        output_names=["violence_score"],
         dynamic_axes={
             "input": {0: "batch_size"},
-            "probabilities": {0: "batch_size"}
+            "violence_score": {0: "batch_size"}
         },
         dynamo=False
     )
@@ -91,6 +114,7 @@ def export_embedded(
     model_sim, check = onnxsim.simplify(raw_model)
     if check:
         onnx.save(model_sim, simplified_onnx_path)
+        shutil.copyfile(simplified_onnx_path, os.path.join(output_dir, "model_simplified.onnx"))
         print(f"  • Graph simplification succeeded ({os.path.getsize(simplified_onnx_path)/(1024*1024):.2f} MB)", flush=True)
     else:
         print("  • Simplification check failed, using raw static ONNX.", flush=True)
@@ -104,7 +128,8 @@ def export_embedded(
         int8_onnx_path,
         weight_type=QuantType.QUInt8
     )
-    print(f"  • INT8 Quantized model generated ({os.path.getsize(int8_onnx_path)/(1024*1024):.2f} MB - 72% compression)", flush=True)
+    shutil.copyfile(int8_onnx_path, os.path.join(output_dir, "model_int8.onnx"))
+    print(f"  • INT8 Quantized model generated ({os.path.getsize(int8_onnx_path)/(1024*1024):.2f} MB)", flush=True)
 
     # Numerical Parity Verification
     print("\n" + "=" * 80, flush=True)
@@ -120,10 +145,10 @@ def export_embedded(
 
     max_abs_diff = float(np.max(np.abs(torch_output - ort_out)))
     mean_sq_err = float(np.mean((torch_output - ort_out) ** 2))
-    cos_sim = float(np.dot(torch_output.flatten(), ort_out.flatten()) / (np.linalg.norm(torch_output) * np.linalg.norm(ort_out)))
+    cos_sim = float(np.dot(torch_output.flatten(), ort_out.flatten()) / (np.linalg.norm(torch_output) * np.linalg.norm(ort_out) + 1e-12))
 
-    print(f"PyTorch Output Reference : NonViolence={torch_output[0][0]:.6f}, Violence={torch_output[0][1]:.6f}", flush=True)
-    print(f"ONNX Runtime Output      : NonViolence={ort_out[0][0]:.6f}, Violence={ort_out[0][1]:.6f}", flush=True)
+    print(f"PyTorch Output Reference : Violence Score = {torch_output[0][0]:.6f}", flush=True)
+    print(f"ONNX Runtime Output      : Violence Score = {ort_out[0][0]:.6f}", flush=True)
     print(f"Max Absolute Error       : {max_abs_diff:.6e} (Target < 1e-4)", flush=True)
     print(f"Mean Squared Error (MSE) : {mean_sq_err:.6e}", flush=True)
     print(f"Cosine Similarity        : {cos_sim * 100:.6f}%", flush=True)
@@ -141,15 +166,23 @@ def export_embedded(
     print(f"  3. Quantized INT8 (Low-power Micro/ARM)  : {os.path.abspath(int8_onnx_path)} ({os.path.getsize(int8_onnx_path)/(1024*1024):.2f} MB)")
     print("=" * 80, flush=True)
 
+
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Export PyTorch X3D-M to Embedded ONNX")
-    parser.add_argument("--model", type=str, default="model.pth", help="Path to input PyTorch model.pth")
+    parser = argparse.ArgumentParser(description="Export PyTorch MoViNet-A0 + MIL to Embedded ONNX")
+    parser.add_argument("--model", type=str, default="model_20.pt", help="Path to input PyTorch classifier checkpoint")
+    parser.add_argument("--backbone", type=str, default="movinet_weights", help="Path to MoViNet backbone weights directory")
     parser.add_argument("--output_dir", type=str, default=".", help="Directory to save exported ONNX models")
     parser.add_argument("--opset", type=int, default=16, help="Target ONNX opset version")
+    parser.add_argument("--frames", type=int, default=8, help="Number of temporal frames per clip (default: 8)")
+    parser.add_argument("--size", type=int, default=172, help="Spatial resolution (default: 172)")
     args = parser.parse_args()
 
     export_embedded(
         model_path=args.model,
+        movinet_weights_dir=args.backbone,
         output_dir=args.output_dir,
-        opset_version=args.opset
+        opset_version=args.opset,
+        num_frames=args.frames,
+        spatial_size=args.size
     )
+
