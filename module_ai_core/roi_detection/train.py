@@ -45,18 +45,12 @@ ROI_DETECTION_AUGMENTATION = {
 def main():
     parser = argparse.ArgumentParser(description="Train ROI Object Detection")
     parser.add_argument("--model", type=str, default="yolo26n.pt", help="Base model (vd: yolo26s.pt, yolo26m.pt)")
-    parser.add_argument("--epochs", type=int, default=100)
+    parser.add_argument("--epochs", type=int, default=50)
     parser.add_argument("--batch", type=int, default=16)
     parser.add_argument("--img-size", type=int, default=640)
     parser.add_argument("--data-yaml", type=str, default="./data/childsun/data.yaml")
     parser.add_argument("--workers", type=int, default=8, help="Số CPU threads load dữ liệu")
     parser.add_argument("--cache", type=str, default="", help="Cache ảnh: 'ram' hoặc 'disk'")
-    parser.add_argument(
-        "--run-name",
-        type=str,
-        default=None,
-        help="Tên run; mặc định gồm dataset, epoch, imgsz và thời gian tạo.",
-    )
     args = parser.parse_args()
 
     settings = get_settings()
@@ -72,8 +66,6 @@ def main():
     logger.info(f"Device: {settings.inference_device}")
     logger.info(f"Epochs: {args.epochs} | Batch: {args.batch}")
     logger.info(f"Workers: {args.workers} | Cache: {args.cache or 'off'}")
-    logger.info(f"Run output: {runs_dir / run_name}")
-    logger.info(f"Augmentation preset: {ROI_DETECTION_AUGMENTATION}")
     logger.info("=" * 50)
 
     # Train
@@ -86,11 +78,9 @@ def main():
         epochs=args.epochs,
         batch_size=args.batch,
         img_size=args.img_size,
-        name=run_name,
-        output_dir=str(runs_dir),
+        output_dir=str(output_dir),
         workers=args.workers,
         cache=args.cache if args.cache else False,
-        **ROI_DETECTION_AUGMENTATION,
     )
 
     # Cập nhật Model Registry & So sánh model
@@ -123,7 +113,7 @@ def main():
             save_dir = getattr(detector._model.trainer, "save_dir", None)
             if save_dir:
                 new_best_pt = Path(save_dir) / "weights" / "best.pt"
-                target_pt = model_dir / "best.pt"
+                target_pt = output_dir / "best.pt"
                 
                 if new_best_pt.exists():
                     shutil.copy2(new_best_pt, target_pt)
@@ -134,7 +124,7 @@ def main():
                         logger.info("Đang tiến hành export sang định dạng ONNX...")
                         from ultralytics import YOLO
                         export_model = YOLO(target_pt)
-                        export_model.export(format="onnx", imgsz=args.img_size)
+                        export_model.export(format="onnx")
                         logger.info(f"✅ Tự động Export ONNX thành công: {target_pt.with_suffix('.onnx')}")
                     except Exception as export_e:
                         logger.error(f"❌ Lỗi trong quá trình export ONNX: {export_e}")
@@ -147,7 +137,7 @@ def main():
         # Cập nhật registry
         registry["roi_detection"] = {
             "status": "ready",
-            "path": str(model_dir / "best.pt").replace("\\", "/"),
+            "path": str(output_dir / "best.pt").replace("\\", "/"),
             "format": "pytorch",
             "metrics": {
                 "mAP50": new_map50,

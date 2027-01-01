@@ -5,6 +5,8 @@ build/
 dist/
 wheels/
 *.egg-info
+.pytest_cache/
+.ruff_cache/
 
 # Virtual environments
 .venv
@@ -12,6 +14,7 @@ venv/
 
 # Environment variables (sensitive)
 .env
+.env.production
 
 # IDE
 .vscode/
@@ -21,18 +24,37 @@ venv/
 data/
 weights/
 *.pt
-*.onnx
 *.engine
+!module_ai_core/violence_detection/src/CodeBase/Final_Deployment/*.onnx
 
 # Logs & Output
 logs/
 clips/
 snapshots/
 runs/
+uvicorn.log
+*.db
+*.db-journal
+
+# Node
+node_modules/
+frontend/dist/
+frontend/dev-dist/
+
+# Local agent tooling (not product source)
+.agents/
+
+# Generated demo artifacts
+frontend/public/test_video.mp4
 
 # OS
 .DS_Store
 Thumbs.db
+
+namtrung1.md
+namtrung2.md
+# Demo run artifacts
+.demo/
 
 readme_task_namtrung.md
 frontend/node_modules/
