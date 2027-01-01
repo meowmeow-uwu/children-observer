@@ -15,6 +15,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0 # Lấy toàn bộ lịch sử và nhánh
+          persist-credentials: false
 
       - name: Push everything to Organization Repo
         run: |
