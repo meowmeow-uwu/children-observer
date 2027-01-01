@@ -55,3 +55,10 @@ namtrung1.md
 namtrung2.md
 # Demo run artifacts
 .demo/
+
+readme_task_namtrung.md
+frontend/node_modules/
+frontend/.env
+module_ai_core/datasets/test/
+module_ai_core/datasets/train/
+module_ai_core/datasets/valid/

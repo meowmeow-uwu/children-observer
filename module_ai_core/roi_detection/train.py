@@ -12,12 +12,34 @@ Usage:
 
 import argparse
 import json
+from datetime import datetime
 from pathlib import Path
 
 from loguru import logger
 
 from configs.settings import get_settings
 from module_ai_core.models.object_detector import ObjectDetector
+
+
+# Preset cho camera trong nhà: giữ chi tiết vật nhỏ (ổ điện, dao, kéo),
+# đồng thời vẫn tăng khả năng chịu thay đổi ánh sáng và góc nhìn nhẹ.
+ROI_DETECTION_AUGMENTATION = {
+    "hsv_h": 0.01,          # Biến thiên hue nhẹ, tránh đổi màu vật thể quá mức.
+    "hsv_s": 0.35,          # Thay đổi saturation vừa phải cho ánh sáng trong nhà.
+    "hsv_v": 0.25,          # Thay đổi độ sáng vừa phải.
+    "degrees": 5.0,         # Góc camera/vật thể lệch nhẹ.
+    "translate": 0.05,      # Dịch chuyển nhẹ, không cắt mất vật nhỏ ở biên.
+    "scale": 0.25,          # Tránh scale mạnh khiến outlet/scissors quá nhỏ.
+    "shear": 0.0,
+    "perspective": 0.0,
+    "flipud": 0.0,          # Camera trong nhà không thường bị lật dọc.
+    "fliplr": 0.5,
+    "mosaic": 0.5,         # Dùng hạn chế vì Mosaic có thể thu nhỏ vật thể.
+    "close_mosaic": 15,     # 15 epoch cuối học trên ảnh tự nhiên (train 100 epoch).
+    "mixup": 0.0,           # Tránh làm mờ/pha trộn vật thể nhỏ.
+    "cutmix": 0.0,
+    "copy_paste": 0.0,
+}
 
 
 def main():
@@ -32,8 +54,12 @@ def main():
     args = parser.parse_args()
 
     settings = get_settings()
-    output_dir = Path("weights/roi_detection")
-    output_dir.mkdir(parents=True, exist_ok=True)
+    runs_dir = Path("runs/roi_detection")
+    runs_dir.mkdir(parents=True, exist_ok=True)
+    model_dir = Path("weights/roi_detection")
+    model_dir.mkdir(parents=True, exist_ok=True)
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    run_name = args.run_name or f"childsun_{args.epochs}e_img{args.img_size}_{timestamp}"
 
     logger.info("=" * 50)
     logger.info("Task AI #1: ROI Object Detection Training")
